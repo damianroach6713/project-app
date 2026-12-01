@@ -1,0 +1,10 @@
+# Local tool / agent folders
+.claude/
+.agents/
+.playwright-mcp/
+skills-lock.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

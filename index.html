@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Task Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="box now-box" id="nowBox" aria-label="Current date and time">
+      <button type="button" id="settingsBtn" class="gear" aria-label="Settings" title="Settings">&#9881;</button>
+      <div class="weekday" id="nowWeekday"></div>
+      <div class="date" id="nowDate"></div>
+      <div class="time" id="nowTime"></div>
+    </section>
+
+    <section class="box month-box" aria-label="Month calendar">
+      <div class="box-head">
+        <button type="button" id="prevMonth" aria-label="Previous month">&lsaquo;</button>
+        <select id="monthSelect" aria-label="Month"></select>
+        <select id="yearSelect" aria-label="Year"></select>
+        <button type="button" id="nextMonth" aria-label="Next month">&rsaquo;</button>
+        <button type="button" id="todayBtn" class="small">Today</button>
+      </div>
+      <div class="month-grid" id="monthGrid"></div>
+    </section>
+
+    <section class="box add-box" aria-label="Add a task">
+      <h2>Add a Task</h2>
+      <form id="addForm">
+        <label for="taskTitle">Task</label>
+        <input type="text" id="taskTitle" placeholder="What do you need to do?" required maxlength="120">
+
+        <label for="taskDate">Day</label>
+        <input type="date" id="taskDate" required>
+
+        <fieldset>
+          <legend>Time of day</legend>
+          <div id="slotRadios"></div>
+        </fieldset>
+
+        <button type="submit" class="primary">Add to calendar</button>
+        <p class="msg" id="addMsg" role="status"></p>
+      </form>
+
+      <div class="backup">
+        <h3>Backup</h3>
+        <div class="backup-buttons">
+          <button type="button" id="exportBtn" class="small" title="Download all tasks as a .json file">Export tasks</button>
+          <button type="button" id="importBtn" class="small" title="Load tasks from a .json backup file">Import tasks</button>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </section>
+
+    <section class="box day-box" aria-label="Selected day tasks">
+      <h2 id="dayTitle"></h2>
+      <div class="overdue-box" id="overdueBox" hidden></div>
+      <div class="day-slots" id="daySlots"></div>
+    </section>
+
+    <section class="box week-box" aria-label="Week calendar">
+      <div class="box-head">
+        <button type="button" id="prevWeek" aria-label="Previous week">&lsaquo;</button>
+        <h2 id="weekTitle"></h2>
+        <button type="button" id="nextWeek" aria-label="Next week">&rsaquo;</button>
+        <button type="button" id="thisWeekBtn" class="small">This week</button>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+  </main>
+
+  <dialog id="dayDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="dialogTitle"></h2>
+        <button type="button" id="dialogClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="day-slots" id="dialogSlots"></div>
+      <button type="button" id="dialogAdd" class="primary">Add a task to this day</button>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="settingsTitle">Settings</h2>
+        <button type="button" class="dialog-x" id="settingsClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="settings-form">
+        <label for="weekStartSelect">Weeks start on</label>
+        <select id="weekStartSelect">
+          <option value="0">Sunday</option>
+          <option value="1">Monday</option>
+        </select>
+
+        <label class="check"><input type="checkbox" id="eveningCheck"> Show an Evening time slot</label>
+        <p class="hint" id="eveningHint"></p>
+      </div>
+      <button type="button" id="settingsDone" class="primary">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="importTitle">Import tasks</h2>
+        <button type="button" class="dialog-x" id="importClose" aria-label="Close">&times;</button>
+      </div>
+      <p id="importSummary"></p>
+      <ul class="import-help">
+        <li><b>Merge</b> adds the file's tasks to the ones you already have (tasks you already have are skipped).</li>
+        <li><b>Replace</b> deletes your current tasks and uses only the file's tasks.</li>
+      </ul>
+      <div class="import-buttons">
+        <button type="button" id="importMerge" class="save">Merge</button>
+        <button type="button" id="importReplace" class="danger">Replace</button>
+        <button type="button" id="importCancel">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
